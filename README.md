@@ -20,7 +20,7 @@ It never executes skill code. It treats every package as untrusted input.
 ## Installation
 
 ```bash
-pip install agent-skill-lint
+pip install agent-skills-lint
 ```
 
 For local development:
@@ -217,7 +217,7 @@ Or install from PyPI in your own workflow:
 - uses: actions/setup-python@v5
   with:
     python-version: "3.12"
-- run: pip install agent-skill-lint
+- run: pip install agent-skills-lint
 - run: agent-skill-lint skills --fail-on warning
 ```
 
