@@ -37,6 +37,14 @@ unless it is named `.agent-skill-lint.toml`.
 
 Unknown keys are rejected so typos do not silently change behavior.
 
+Python 3.11 and newer parse configuration with the standard-library
+`tomllib` module. Python 3.10 uses a built-in fallback parser for the format
+shown above, including comments, strings, integer values, string arrays,
+inline tables, dotted keys, `[severity]`, and `[tool.agent-skill-lint]`.
+The fallback deliberately rejects unsupported TOML values such as dates,
+floats, arrays of tables, and multiline strings rather than guessing. No
+third-party dependency is required on either version.
+
 ## Critical-rule protection
 
 Configuration and `--ignore-rule` cannot disable or downgrade a critical rule
