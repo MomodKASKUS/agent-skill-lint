@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-skill-lint"
+version = "0.1.0"
+description = "Lint agent skill packages before installation, publication, or sale"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Fauzan Zulfikar" }]
+keywords = ["agent", "skills", "linter", "security", "ai", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["build>=1.2", "twine>=5"]
+
+[project.scripts]
+agent-skill-lint = "agent_skill_lint.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/MomodKASKUS/agent-skill-lint"
+Repository = "https://github.com/MomodKASKUS/agent-skill-lint"
+Issues = "https://github.com/MomodKASKUS/agent-skill-lint/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.agent-skill-lint]
+fail_on = "error"

@@ -1,0 +1,47 @@
+name: agent-skill-lint
+description: Lint agent skill packages before installation, publication, or sale
+author: Fauzan Zulfikar
+branding:
+  icon: shield
+  color: green
+inputs:
+  paths:
+    description: Space-separated skill folders or parent directories
+    required: false
+    default: "."
+  fail-on:
+    description: Lowest severity that fails the action
+    required: false
+    default: "error"
+  format:
+    description: Output format, human or json
+    required: false
+    default: "human"
+  config:
+    description: Optional path to .agent-skill-lint.toml
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install agent-skill-lint
+      shell: bash
+      run: python -m pip install "${{ github.action_path }}"
+    - name: Lint skills
+      shell: bash
+      env:
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_CONFIG: ${{ inputs.config }}
+      run: |
+        set -euo pipefail
+        args=(--fail-on "$INPUT_FAIL_ON" --format "$INPUT_FORMAT")
+        if [ -n "$INPUT_CONFIG" ]; then
+          args+=(--config "$INPUT_CONFIG")
+        fi
+        # Intentional word splitting: paths is a space-separated input.
+        agent-skill-lint "${args[@]}" $INPUT_PATHS
