@@ -29,7 +29,7 @@ Inputs:
 ## PyPI in any CI system
 
 ```bash
-python -m pip install agent-skill-lint
+python -m pip install agent-skills-lint
 agent-skill-lint skills --fail-on warning --format json > agent-skill-lint.json
 ```
 
