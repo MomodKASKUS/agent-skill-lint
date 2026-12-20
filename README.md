@@ -31,8 +31,9 @@ cd agent-skill-lint
 python -m pip install -e .
 ```
 
-Python 3.10 or newer is required. TOML configuration files require Python
-3.11 or newer because they use the standard-library `tomllib` parser.
+Python 3.10 or newer is required. Python 3.11 and newer use the
+standard-library `tomllib` parser for configuration. Python 3.10 uses a
+built-in, dependency-free fallback for the documented configuration subset.
 
 ## Quickstart
 

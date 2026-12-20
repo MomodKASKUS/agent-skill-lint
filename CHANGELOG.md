@@ -17,6 +17,12 @@ The format follows Keep a Changelog, and this project uses Semantic Versioning.
 - Good and bad example skill packages.
 - Adversarial security review with regression tests.
 
+### Fixed
+
+- TOML configuration now works on Python 3.10 through a dependency-free,
+  restricted fallback parser; Python 3.11 and newer continue to use
+  `tomllib`.
+
 ### Security
 
 - Critical rules cannot be disabled or downgraded by configuration without an
